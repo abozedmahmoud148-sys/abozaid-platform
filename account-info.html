@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بيانات الحساب والتفعيل | منصة أبوزيد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-card: #111827;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --primary: #3b82f6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg-dark) 62%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 28px 16px 60px;
+    }
+
+    .wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .back-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .card {
+      background: rgba(17, 24, 39, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.42);
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .card-header h1 {
+      font-size: clamp(1.45rem, 3.5vw, 1.95rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .card-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+
+    .selected-plan-banner {
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+      font-size: 0.92rem;
+      color: #dbeafe;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .selected-plan-banner strong {
+      color: var(--accent);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #f1f5f9;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: rgba(11, 17, 32, 0.92);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.98rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+    }
+
+    .password-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 6px 5px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: rgba(11, 17, 32, 0.92);
+      transition: 0.2s;
+    }
+
+    .password-box:focus-within {
+      border-color: var(--accent);
+    }
+
+    .password-box input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.98rem;
+      padding: 7px 4px;
+      outline: none;
+    }
+
+    .toggle-pass-btn {
+      flex-shrink: 0;
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .toggle-pass-btn:hover {
+      background: rgba(245, 158, 11, 0.25);
+    }
+
+    .info-note {
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: #e2e8f0;
+      margin-bottom: 22px;
+    }
+
+    .error-msg {
+      display: none;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      color: #0b1120;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.28);
+      transition: 0.2s;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+    <div class="top-bar">
+      <div class="brand">منصة <span>أبوزيد</span> — المهندس محمود أبوزيد</div>
+      <a href="select-role.html" class="back-link">→ اختيار الباقة</a>
+    </div>
+
+    <main class="card">
+      <header class="card-header">
+        <h1>بيانات الحساب والتفعيل</h1>
+        <p>أدخل بياناتك بدقة وباسورد التفعيل الخاص بك للمتابعة وإعداد المواد الدراسية</p>
+      </header>
+
+      <div class="selected-plan-banner" id="planSummary">
+        <span>الباقة المختارة: <strong id="planTitleText">باقة المدرس المتقدمة</strong></span>
+        <span id="planPriceText">2,200 جنيه (اشتراك شهري)</span>
+      </div>
+
+      <div class="error-msg" id="errorBox"></div>
+
+      <form id="accountForm" novalidate>
+        <div class="form-group">
+          <label for="ownerName">اسم المدرس / الأكاديمية (كما سيظهر للطلاب)</label>
+          <input
+            type="text"
+            id="ownerName"
+            class="form-control"
+            placeholder="مثال: أ/ أحمد محمود أو أكاديمية أبوزيد"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="ownerEmail">البريد الإلكتروني (Gmail)</label>
+          <input
+            type="email"
+            id="ownerEmail"
+            class="form-control"
+            dir="ltr"
+            placeholder="example@gmail.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="ownerPhone">رقم التليفون</label>
+          <input
+            type="tel"
+            id="ownerPhone"
+            class="form-control"
+            dir="ltr"
+            placeholder="010xxxxxxxx"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="activationPassword">الباسورد الخاص بك (الممنوح من صاحب المنصة)</label>
+          <div class="password-box">
+            <input
+              type="password"
+              id="activationPassword"
+              placeholder="أدخل باسورد التفعيل الخاص بك"
+              required
+            />
+            <button type="button" class="toggle-pass-btn" id="togglePassBtn">إظهار</button>
+          </div>
+        </div>
+
+        <div class="info-note">
+          💡 <strong>ملاحظة هامة:</strong> الباسورد يُمنح حصرياً من المهندس محمود أبوزيد بعد الاتفاق وتفعيل الاشتراك. إذا لم تستلم الباسورد الخاص بك بعد، تواصل مباشرة عبر واتساب <strong>(01063610185)</strong>.
+        </div>
+
+        <button type="submit" class="submit-btn">تفعيل الحساب والمتابعة ←</button>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    const existingSpace = JSON.parse(localStorage.getItem('abozaid_space') || '{}');
+
+    if (existingSpace.planTitle) {
+      document.getElementById('planTitleText').textContent =
+        `${existingSpace.roleLabel ? existingSpace.roleLabel + ' — ' : ''}${existingSpace.planTitle}`;
+    }
+    if (existingSpace.priceText) {
+      document.getElementById('planPriceText').textContent = existingSpace.priceText;
+    }
+
+    if (existingSpace.ownerName) document.getElementById('ownerName').value = existingSpace.ownerName;
+    if (existingSpace.ownerEmail) document.getElementById('ownerEmail').value = existingSpace.ownerEmail;
+    if (existingSpace.ownerPhone) document.getElementById('ownerPhone').value = existingSpace.ownerPhone;
+    if (existingSpace.activationPassword) {
+      document.getElementById('activationPassword').value = existingSpace.activationPassword;
+    }
+
+    const passInput = document.getElementById('activationPassword');
+    const togglePassBtn = document.getElementById('togglePassBtn');
+
+    togglePassBtn.addEventListener('click', () => {
+      const hidden = passInput.type === 'password';
+      passInput.type = hidden ? 'text' : 'password';
+      togglePassBtn.textContent = hidden ? 'إخفاء' : 'إظهار';
+    });
+
+    const errorBox = document.getElementById('errorBox');
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = 'block';
+    }
+
+    document.getElementById('accountForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      errorBox.style.display = 'none';
+
+      const ownerName = document.getElementById('ownerName').value.trim();
+      const ownerEmail = document.getElementById('ownerEmail').value.trim();
+      const ownerPhone = document.getElementById('ownerPhone').value.trim();
+      const activationPassword = passInput.value.trim();
+
+      if (!ownerName) {
+        showError('يرجى إدخال اسم المدرس أو الأكاديمية.');
+        return;
+      }
+
+      if (!ownerEmail || !ownerEmail.includes('@')) {
+        showError('يرجى إدخال بريد إلكتروني صحيح.');
+        return;
+      }
+
+      if (ownerPhone.length < 10) {
+        showError('يرجى إدخال رقم تليفون صحيح.');
+        return;
+      }
+
+      if (!activationPassword) {
+        showError('يرجى إدخال باسورد التفعيل الخاص بك.');
+        return;
+      }
+
+      const updatedSpace = {
+        ...existingSpace,
+        ownerName,
+        ownerEmail,
+        ownerPhone,
+        activationPassword,
+        accountActivatedAt: new Date().toISOString()
+      };
+
+      localStorage.setItem('abozaid_space', JSON.stringify(updatedSpace));
+      window.location.href = 'setup-subjects.html';
+    });
+  </script>
+
+</body>
+</html>

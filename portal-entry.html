@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة الدخول بالأكواد | منصة أبوزيد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-card: #111827;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --primary: #3b82f6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.09);
+      --danger: #ef4444;
+      --success: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg-dark) 62%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 28px 16px 60px;
+    }
+
+    .wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand-tag {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #fff;
+    }
+
+    .brand-tag span {
+      color: var(--accent);
+    }
+
+    .back-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      transition: 0.2s;
+    }
+
+    .back-link:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .card {
+      background: rgba(17, 24, 39, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.44);
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .card-header h1 {
+      font-size: clamp(1.45rem, 3.8vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .card-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+      color: #e2e8f0;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: rgba(11, 17, 32, 0.9);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+    }
+
+    .helper-codes {
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.85;
+    }
+
+    .helper-codes code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .error-msg {
+      display: none;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      color: #0b1120;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 15px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.28);
+      transition: 0.22s;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* شاشة الترحيب والتعليمات بعد كتابة الأكواد */
+    .welcome-screen {
+      display: none;
+      text-align: center;
+    }
+
+    .welcome-platform {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .welcome-platform span {
+      color: var(--accent);
+    }
+
+    .welcome-instructor {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #93c5fd;
+      margin-bottom: 18px;
+    }
+
+    .formal-greeting {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #f8fafc;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+
+    .rules-box {
+      text-align: right;
+      background: rgba(11, 17, 32, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+
+    .rules-box h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .rules-list {
+      list-style: none;
+      line-height: 2;
+      color: #e2e8f0;
+      font-size: 0.98rem;
+    }
+
+    .rules-list li::before {
+      content: "• ";
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .formal-closing {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #86efac;
+      margin-bottom: 24px;
+    }
+
+    .enter-content-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #052e16;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      padding: 15px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(34, 197, 94, 0.28);
+      transition: 0.22s;
+    }
+
+    .enter-content-btn:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+    <div class="top-bar">
+      <div class="brand-tag">منصة <span>أبوزيد</span> — المهندس محمود أبوزيد</div>
+      <a href="setup-subjects.html" class="back-link">→ إعداد المواد واللينك</a>
+    </div>
+
+    <!-- شاشة إدخال الأكواد -->
+    <main class="card" id="entryCard">
+      <div class="card-header">
+        <h1 id="portalTitle">الدخول إلى المساحة التعليمية</h1>
+        <p id="portalSubtitle">يرجى إدخال كود المدرس والكود الخاص بك للمتابعة</p>
+      </div>
+
+      <div class="helper-codes" id="demoCodesBox">
+        💡 <strong>أكواد التجربة الحالية في مساحتك:</strong><br>
+        • كود المدرس العام: <code id="demoTeacherCode">TCH-10000</code><br>
+        • كود طالب فردي: <code id="demoStudentCode">STU-1001</code> — كود الأسيستنت: <code id="demoAssistantCode">AST-1000</code> — كود الإدارة: <code id="demoAdminCode">ADM-1000</code>
+      </div>
+
+      <div class="error-msg" id="errorBox"></div>
+
+      <form id="codesForm" novalidate>
+        <div class="form-group">
+          <label for="teacherCodeInput">كود المدرس (الخاص بالمدرس / الأكاديمية)</label>
+          <input type="text" id="teacherCodeInput" class="form-control" dir="ltr" placeholder="مثال: TCH-12345" required />
+        </div>
+
+        <div class="form-group">
+          <label for="personalCodeInput">الكود الخاص (كود الطالب الفردي / كود الأسيستنت / كود الإدارة)</label>
+          <input type="text" id="personalCodeInput" class="form-control" dir="ltr" placeholder="مثال: STU-1001 أو AST-1234 أو ADM-1234" required />
+        </div>
+
+        <button type="submit" class="primary-btn">دخول ←</button>
+      </form>
+    </main>
+
+    <!-- شاشة الترحيب والتعليمات بعد التحقق من الأكواد -->
+    <section class="card welcome-screen" id="welcomeScreen">
+      <div class="welcome-platform">منصة <span>أبوزيد</span></div>
+      <div class="welcome-instructor" id="displayInstructorName">المدرس / الأكاديمية</div>
+
+      <p class="formal-greeting">أهلاً بك في منصة أبوزيد التعليمية.</p>
+
+      <div class="rules-box">
+        <h3>التعليمات والضوابط المنظمة للدخول والامتحانات والاشتراكات</h3>
+        <ul class="rules-list">
+          <li>يُمنع تسجيل الدخول من أكثر من جهازين لنفس الشخص، ويتم رصد ومراقبة الأجهزة المرتبطة بالحساب.</li>
+          <li>يُمنع محاولة دخول الامتحان أكثر من مرة واحدة، والامتحان محدّد بمدة ساعة كاملة بعدّاد تنازلي مستمر.</li>
+          <li>في حال عدم سداد رسوم الشهر حتى اليوم الخامس من بداية الشهر، يتوقف الدخول إلى المنصة تلقائياً لحين تسوية الاشتراك.</li>
+        </ul>
+      </div>
+
+      <p class="formal-closing">نتمنى لكم دوام التوفيق والنجاح.</p>
+
+      <button type="button" class="enter-content-btn" id="enterContentBtn">
+        الدخول إلى المحتوى ←
+      </button>
+    </section>
+  </div>
+
+  <script>
+    const spaceData = JSON.parse(localStorage.getItem('abozaid_space') || '{}');
+    const ownerName = spaceData.ownerName || 'المدرس / الأكاديمية';
+    const codes = spaceData.codes || {
+      teacherCode: 'TCH-10000',
+      assistantCode: 'AST-1000',
+      adminCode: 'ADM-1000',
+      studentCodes: ['STU-1001', 'STU-1002', 'STU-1003']
+    };
+
+    document.getElementById('portalTitle').textContent = `بوابة الدخول — ${ownerName}`;
+    document.getElementById('displayInstructorName').textContent = `${spaceData.roleLabel || 'المدرس'}: ${ownerName}`;
+
+    document.getElementById('demoTeacherCode').textContent = codes.teacherCode;
+    document.getElementById('demoStudentCode').textContent = (codes.studentCodes && codes.studentCodes[0]) || 'STU-1001';
+    document.getElementById('demoAssistantCode').textContent = codes.assistantCode;
+    document.getElementById('demoAdminCode').textContent = codes.adminCode;
+
+    function showError(msg) {
+      const box = document.getElementById('errorBox');
+      box.textContent = msg;
+      box.style.display = 'block';
+    }
+
+    let loggedInUser = null;
+
+    document.getElementById('codesForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('errorBox').style.display = 'none';
+
+      const enteredTeacherCode = document.getElementById('teacherCodeInput').value.trim().toUpperCase();
+      const enteredPersonalCode = document.getElementById('personalCodeInput').value.trim().toUpperCase();
+
+      if (enteredTeacherCode !== String(codes.teacherCode).toUpperCase()) {
+        showError('كود المدرس غير صحيح. يرجى التأكد من الكود الخاص بالمدرس أو الأكاديمية.');
+        return;
+      }
+
+      let userType = null;
+      if (enteredPersonalCode === String(codes.adminCode).toUpperCase()) {
+        userType = 'admin';
+      } else if (enteredPersonalCode === String(codes.assistantCode).toUpperCase()) {
+        userType = 'assistant';
+      } else if (Array.isArray(codes.studentCodes) && codes.studentCodes.map(c => c.toUpperCase()).includes(enteredPersonalCode)) {
+        userType = 'student';
+      }
+
+      if (!userType) {
+        showError('الكود الخاص غير صحيح. تأكد من إدخال كود الطالب الفردي أو كود الأسيستنت أو كود الإدارة.');
+        return;
+      }
+
+      loggedInUser = {
+        userType,
+        teacherCode: enteredTeacherCode,
+        personalCode: enteredPersonalCode,
+        enteredAt: new Date().toISOString()
+      };
+
+      localStorage.setItem('abozaid_active_session', JSON.stringify(loggedInUser));
+
+      document.getElementById('entryCard').style.display = 'none';
+      document.getElementById('welcomeScreen').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('enterContentBtn').addEventListener('click', function () {
+      if (!loggedInUser) return;
+      if (loggedInUser.userType === 'admin') {
+        window.location.href = 'admin-dashboard.html';
+      } else {
+        window.location.href = 'student-content.html';
+      }
+    });
+  </script>
+
+</body>
+</html>

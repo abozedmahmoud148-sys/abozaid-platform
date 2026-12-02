@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المحتوى التعليمي | منصة أبوزيد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-card: #111827;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --primary: #3b82f6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.09);
+      --danger: #ef4444;
+      --success: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg-dark) 62%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 22px 16px 60px;
+    }
+
+    .wrapper {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 20px;
+      margin-bottom: 22px;
+    }
+
+    .brand-info h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .brand-info h1 span {
+      color: var(--accent);
+    }
+
+    .brand-info p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .user-badges {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+    }
+
+    .badge.gold {
+      color: var(--accent);
+      border-color: rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    .logout-btn {
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lock-screen {
+      display: none;
+      max-width: 620px;
+      margin: 50px auto;
+      background: rgba(17, 24, 39, 0.95);
+      border: 1.5px solid rgba(239, 68, 68, 0.45);
+      border-radius: 24px;
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
+    }
+
+    .lock-screen h2 {
+      color: #fca5a5;
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .lock-screen p {
+      color: #e2e8f0;
+      line-height: 1.85;
+      margin-bottom: 22px;
+    }
+
+    .wa-btn {
+      display: inline-block;
+      background: #22c55e;
+      color: #052e16;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 12px 26px;
+      border-radius: 13px;
+    }
+
+    .subjects-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .subject-tab {
+      padding: 12px 22px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: rgba(17, 24, 39, 0.85);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .subject-tab.active {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent);
+    }
+
+    .section-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 600px) {
+      .section-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sec-btn {
+      padding: 14px;
+      border-radius: 15px;
+      border: 1.5px solid var(--border);
+      background: rgba(17, 24, 39, 0.9);
+      color: #e2e8f0;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .sec-btn.active {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+    }
+
+    .panel {
+      display: none;
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .video-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .video-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .player-wrapper {
+      position: relative;
+      background: #000;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .player-wrapper video {
+      width: 100%;
+      display: block;
+      max-height: 430px;
+      background: #020617;
+    }
+
+    .watermark {
+      position: absolute;
+      top: 16%;
+      right: 12%;
+      background: rgba(15, 23, 42, 0.6);
+      color: rgba(255, 255, 255, 0.75);
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      pointer-events: none;
+      animation: moveWatermark 14s infinite alternate ease-in-out;
+    }
+
+    @keyframes moveWatermark {
+      0% { top: 12%; right: 10%; }
+      50% { top: 70%; right: 52%; }
+      100% { top: 24%; right: 60%; }
+    }
+
+    .custom-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      background: #0f172a;
+      border-top: 1px solid var(--border);
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn, .speed-select {
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lesson-title-bar {
+      margin-top: 12px;
+    }
+
+    .lesson-title-bar h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .playlist-box {
+      background: rgba(11, 17, 32, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .playlist-box h4 {
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .lesson-item {
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .lesson-item.active {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.14);
+    }
+
+    .lesson-item strong {
+      display: block;
+      font-size: 0.94rem;
+    }
+
+    .lesson-item span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .pdf-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(11, 17, 32, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .pdf-viewer-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      min-height: 340px;
+      overflow: auto;
+    }
+
+    .pdf-page {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #1e293b;
+      border-radius: 14px;
+      padding: 28px;
+      line-height: 2;
+      color: #f1f5f9;
+      transform-origin: top center;
+      transition: transform 0.2s ease;
+    }
+
+    .pdf-stamp {
+      font-size: 0.8rem;
+      color: rgba(245, 158, 11, 0.8);
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .exam-box {
+      text-align: center;
+      max-width: 660px;
+      margin: 12px auto;
+      padding: 26px;
+      background: rgba(11, 17, 32, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    .exam-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: rgba(11, 17, 32, 0.95);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+
+    .timer-pill {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.14);
+      padding: 6px 16px;
+      border-radius: 12px;
+    }
+
+    .question-card {
+      text-align: right;
+      background: rgba(11, 17, 32, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .question-card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 9px;
+      cursor: pointer;
+    }
+
+    .option-label:hover {
+      border-color: var(--primary);
+    }
+
+    .action-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      color: #0b1120;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 13px 32px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .wait-counter {
+      font-size: 2.7rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 14px 0;
+    }
+
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: #86efac;
+      margin: 10px 0;
+    }
+
+    .result-message {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.95;
+      padding: 16px;
+      border-radius: 14px;
+      margin-top: 14px;
+    }
+
+    .result-message.high {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
+
+    .result-message.low {
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      color: #93c5fd;
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;">
+
+  <div class="lock-screen" id="lockScreen">
+    <h2 id="lockTitle">تنبيه هام بخصوص صلاحية الدخول</h2>
+    <p id="lockReason"></p>
+    <a href="https://wa.me/201063610185" target="_blank" rel="noopener noreferrer" class="wa-btn">
+      التواصل مع الإدارة عبر واتساب (01063610185)
+    </a>
+  </div>
+
+  <div class="wrapper" id="mainApp">
+    <header class="top-bar">
+      <div class="brand-info">
+        <h1>منصة <span>أبوزيد</span> التعليمية</h1>
+        <p id="instructorHeader">إشراف: المدرس / الأكاديمية</p>
+      </div>
+      <div class="user-badges">
+        <span class="badge gold" id="studentCodeBadge">الكود: STU-1001</span>
+        <span class="badge" id="deviceCountBadge">الأجهزة المسجلة: 1 / 2</span>
+        <button type="button" class="logout-btn" id="logoutBtn">خروج</button>
+      </div>
+    </header>
+
+    <div class="subjects-bar" id="subjectsBar"></div>
+
+    <div class="section-tabs">
+      <button type="button" class="sec-btn active" data-panel="videosPanel">🎬 الفيديوهات والشرح</button>
+      <button type="button" class="sec-btn" data-panel="pdfPanel">📘 الكتاب وملفات PDF</button>
+      <button type="button" class="sec-btn" data-panel="examPanel">📝 الامتحان الأونلاين</button>
+    </div>
+
+    <section class="panel active" id="videosPanel">
+      <div class="video-layout">
+        <div>
+          <div class="player-wrapper">
+            <div class="watermark" id="videoWatermark">منصة أبوزيد | STU-1001</div>
+            <video id="lessonVideo" controls controlsList="nodownload noplaybackrate" disablePictureInPicture>
+              <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+              متصفحك لا يدعم تشغيل الفيديو.
+            </video>
+            <div class="custom-controls">
+              <div class="ctrl-group">
+                <button type="button" class="ctrl-btn" id="rewindBtn">⏪ -10ث</button>
+                <button type="button" class="ctrl-btn" id="forwardBtn">+10ث ⏩</button>
+              </div>
+              <div class="ctrl-group">
+                <label for="speedSelect" style="font-size:0.85rem;color:#94a3b8;">السرعة:</label>
+                <select id="speedSelect" class="speed-select">
+                  <option value="1">1x</option>
+                  <option value="1.25">1.25x</option>
+                  <option value="1.5">1.5x</option>
+                  <option value="2">2x</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="lesson-title-bar">
+            <h3 id="currentLessonTitle">الدرس الأول</h3>
+          </div>
+        </div>
+
+        <aside class="playlist-box">
+          <h4>قائمة دروس المادة</h4>
+          <div id="lessonsList"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="panel" id="pdfPanel">
+      <div class="pdf-toolbar">
+        <div>
+          <strong id="pdfSubjectLabel">ملزمة المادة</strong>
+          <span style="color:#94a3b8;font-size:0.88rem;"> — عرض محمي داخل المنصة</span>
+        </div>
+        <div class="ctrl-group">
+          <button type="button" class="ctrl-btn" id="zoomOutBtn">تصغير -</button>
+          <span id="zoomLevelText" style="font-weight:700;font-size:0.9rem;">100%</span>
+          <button type="button" class="ctrl-btn" id="zoomInBtn">تكبير +</button>
+        </div>
+      </div>
+
+      <div class="pdf-viewer-box">
+        <div class="pdf-page" id="pdfPageContent">
+          <div class="pdf-stamp" id="pdfWatermarkStamp">
+            نسخة محمية — منصة أبوزيد التعليمية | الكود: STU-1001
+          </div>
+          <h3 id="pdfDocTitle" style="margin-bottom:12px;color:#f59e0b;">كتاب الشرح والتدريبات</h3>
+          <p id="pdfDocBody"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="examPanel">
+      <div class="exam-box" id="examIntroBox">
+        <h2 style="margin-bottom:10px;color:#f59e0b;">الامتحان الإلكتروني للمادة</h2>
+        <p style="color:#cbd5e1;line-height:1.95;margin-bottom:18px;">
+          • مدة الامتحان: <strong>ساعة كاملة (60 دقيقة)</strong> بعدّاد تنازلي مستمر.<br>
+          • متاح لك <strong>محاولة واحدة فقط</strong> في هذا الامتحان.<br>
+          • بعد تسليم الإجابات أو انتهاء الوقت، يتم اعتماد النتيجة خلال <strong>30 ثانية</strong> ثم تظهر نتيجتك.
+        </p>
+        <button type="button" class="action-btn" id="startExamBtn">بدء الامتحان الآن ←</button>
+      </div>
+
+      <div id="examActiveBox" style="display:none;">
+        <div class="exam-header-bar">
+          <div>
+            <strong id="examSubjectTitle">امتحان المادة</strong>
+            <div style="font-size:0.85rem;color:#94a3b8;">أجب عن الأسئلة ثم اضغط تسليم الامتحان</div>
+          </div>
+          <div class="timer-pill" id="examTimerDisplay">60:00</div>
+        </div>
+
+        <div id="questionsContainer"></div>
+
+        <div style="text-align:center;">
+          <button type="button" class="action-btn" id="submitExamBtn">تسليم الامتحان النهائي ✓</button>
+        </div>
+      </div>
+
+      <div class="exam-box" id="examWaitBox" style="display:none;">
+        <h3 style="color:#93c5fd;">جاري اعتماد إجاباتك وحساب النتيجة</h3>
+        <p style="color:#cbd5e1;margin-top:8px;">يرجى الانتظار لحين اكتمال المراجعة خلال:</p>
+        <div class="wait-counter" id="waitSecondsDisplay">30</div>
+        <p style="color:#94a3b8;font-size:0.9rem;">ثانية</p>
+      </div>
+
+      <div class="exam-box" id="examResultBox" style="display:none;">
+        <h3>نتيجتك في الامتحان</h3>
+        <div class="score-big" id="finalScoreText">0 / 0</div>
+        <div class="result-message" id="finalFeedbackMessage"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const spaceData = JSON.parse(localStorage.getItem('abozaid_space') || '{}');
+    const sessionData = JSON.parse(localStorage.getItem('abozaid_active_session') || '{}');
+
+    const ownerName = spaceData.ownerName || 'المدرس / الأكاديمية';
+    const subjects = Array.isArray(spaceData.subjects) && spaceData.subjects.length
+      ? spaceData.subjects
+      : ['المادة الأولى', 'المادة الثانية'];
+    const personalCode = sessionData.personalCode || 'STU-1001';
+    const userType = sessionData.userType || 'student';
+
+    function lockPortal(title, reason) {
+      document.getElementById('mainApp').style.display = 'none';
+      document.getElementById('lockTitle').textContent = title;
+      document.getElementById('lockReason').textContent = reason;
+      document.getElementById('lockScreen').style.display = 'block';
+    }
+
+    const todayDay = new Date().getDate();
+    const paidStudents = JSON.parse(localStorage.getItem('abozaid_paid_students') || '{}');
+    const isPaid = paidStudents[personalCode] !== undefined ? paidStudents[personalCode] : true;
+
+    if (userType === 'student' && todayDay > 5 && !isPaid) {
+      lockPortal(
+        'تم إيقاف الدخول لعدم سداد الاشتراك الشهري',
+        'وفقاً لقواعد منصة أبوزيد التعليمية، يتوقف الدخول تلقائياً بعد اليوم الخامس من الشهر في حال عدم سداد الاشتراك الشهري. يرجى التواصل مع الإدارة لتجديد الاشتراك.'
+      );
+    }
+
+    let currentDeviceId = localStorage.getItem('abozaid_device_fingerprint');
+    if (!currentDeviceId) {
+      currentDeviceId = 'DEV-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+      localStorage.setItem('abozaid_device_fingerprint', currentDeviceId);
+    }
+
+    const devicesMap = JSON.parse(localStorage.getItem('abozaid_user_devices') || '{}');
+    const userDevices = devicesMap[personalCode] || [];
+
+    if (!userDevices.includes(currentDeviceId)) {
+      if (userDevices.length >= 2 && userType === 'student') {
+        lockPortal(
+          'تم حظر الدخول لتجاوز الحد الأقصى للأجهزة',
+          'يُمنع تسجيل الدخول من أكثر من جهازين لنفس الشخص. هذا الحساب مرتبط بالفعل بجهازين آخرين.'
+        );
+      } else {
+        userDevices.push(currentDeviceId);
+        devicesMap[personalCode] = userDevices;
+        localStorage.setItem('abozaid_user_devices', JSON.stringify(devicesMap));
+      }
+    }
+
+    document.getElementById('instructorHeader').textContent =
+      `${spaceData.roleLabel || 'المدرس'}: ${ownerName} — المرحلة: ${spaceData.stage || 'الثانوية'}`;
+    document.getElementById('studentCodeBadge').textContent = `الكود: ${personalCode}`;
+    document.getElementById('deviceCountBadge').textContent =
+      `الأجهزة المسجلة: ${(devicesMap[personalCode] || [currentDeviceId]).length} / 2`;
+    document.getElementById('videoWatermark').textContent = `منصة أبوزيد | ${personalCode}`;
+    document.getElementById('pdfWatermarkStamp').textContent =
+      `نسخة محمية — منصة أبوزيد التعليمية | الكود: ${personalCode}`;
+
+    let activeSubjectIndex = 0;
+    let examInProgress = false;
+    let examInterval = null;
+    let waitInterval = null;
+
+    function getSubjectContent(subjectName) {
+      const customContent = JSON.parse(localStorage.getItem('abozaid_custom_content') || '{}');
+      if (customContent[subjectName]) return customContent[subjectName];
+
+      return {
+        lessons: [
+          {
+            title: `الدرس الأول في ${subjectName}: المفاهيم الأساسية`,
+            duration: '25 دقيقة',
+            url: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4'
+          },
+          {
+            title: `الدرس الثاني في ${subjectName}: تطبيقات وتمارين`,
+            duration: '30 دقيقة',
+            url: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4'
+          }
+        ],
+        pdfTitle: `كتاب وملخص ${subjectName}`,
+        pdfBody: `مذكرة الشرح والمراجعة لمادة (${subjectName}) تحت إشراف ${ownerName}. تتضمن شرحاً مبسطاً وتدريبات تطبيقية وفق نظام التقييم الحديث.`,
+        questions: [
+          {
+            q: `السؤال الأول في ${subjectName}: ما الخطوة الأولى الصحيحة لفهم الدرس؟`,
+            options: ['فهم الفكرة الأساسية والقاعدة', 'حفظ النصوص دون فهم', 'تخطي الأمثلة', 'الاعتماد على التخمين'],
+            answer: 0
+          },
+          {
+            q: `السؤال الثاني في ${subjectName}: كيف تتعامل مع الأسئلة المركبة؟`,
+            options: ['اختيار أول إجابة تقابلك', 'قراءة المطلوب وتحليل المعطيات بدقة', 'ترك السؤال دون تفكير', 'تغيير الإجابة عشوائياً'],
+            answer: 1
+          },
+          {
+            q: `السؤال الثالث في ${subjectName}: ما أهمية مراجعة الإجابات قبل التسليم؟`,
+            options: ['اكتشاف الأخطاء غير المقصودة وتصحيحها', 'إضاعة الوقت فقط', 'حذف الحل الصحيح', 'عدم وجود فائدة'],
+            answer: 0
+          },
+          {
+            q: `السؤال الرابع في ${subjectName}: الاستمرارية في المذاكرة تؤدي إلى:`,
+            options: ['تراكم الدروس', 'ثبات الفهم وتحقيق درجات مرتفعة', 'ضعف التحصيل', 'فقدان التركيز'],
+            answer: 1
+          }
+        ]
+      };
+    }
+
+    function renderSubjectsBar() {
+      const bar = document.getElementById('subjectsBar');
+      bar.innerHTML = '';
+      subjects.forEach((subj, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `subject-tab ${idx === activeSubjectIndex ? 'active' : ''}`;
+        btn.textContent = subj;
+        btn.addEventListener('click', () => {
+          if (examInProgress) {
+            alert('أنهِ الامتحان الحالي أولاً قبل الانتقال إلى مادة أخرى.');
+            return;
+          }
+          activeSubjectIndex = idx;
+          renderSubjectsBar();
+          loadSubjectView();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function loadSubjectView() {
+      const currentSubj = subjects[activeSubjectIndex];
+      const data = getSubjectContent(currentSubj);
+
+      const lessonsListEl = document.getElementById('lessonsList');
+      lessonsListEl.innerHTML = '';
+      data.lessons.forEach((lesson, idx) => {
+        const item = document.createElement('div');
+        item.className = `lesson-item ${idx === 0 ? 'active' : ''}`;
+        item.innerHTML = `<strong>${lesson.title}</strong><span>المدة: ${lesson.duration}</span>`;
+        item.addEventListener('click', () => {
+          document.querySelectorAll('.lesson-item').forEach(el => el.classList.remove('active'));
+          item.classList.add('active');
+          document.getElementById('currentLessonTitle').textContent = lesson.title;
+          const videoEl = document.getElementById('lessonVideo');
+          videoEl.src = lesson.url;
+          videoEl.play().catch(() => {});
+        });
+        lessonsListEl.appendChild(item);
+      });
+
+      if (data.lessons[0]) {
+        document.getElementById('currentLessonTitle').textContent = data.lessons[0].title;
+        document.getElementById('lessonVideo').src = data.lessons[0].url;
+      }
+
+      document.getElementById('pdfSubjectLabel').textContent = `ملزمة: ${currentSubj}`;
+      document.getElementById('pdfDocTitle').textContent = data.pdfTitle;
+      document.getElementById('pdfDocBody').textContent = data.pdfBody;
+
+      checkExamState(currentSubj);
+    }
+
+    const videoEl = document.getElementById('lessonVideo');
+    document.getElementById('rewindBtn').addEventListener('click', () => {
+      videoEl.currentTime = Math.max(0, videoEl.currentTime - 10);
+    });
+    document.getElementById('forwardBtn').addEventListener('click', () => {
+      videoEl.currentTime = Math.min(videoEl.duration || 9999, videoEl.currentTime + 10);
+    });
+    document.getElementById('speedSelect').addEventListener('change', function () {
+      videoEl.playbackRate = parseFloat(this.value);
+    });
+
+    let currentZoom = 1;
+    const pdfPageEl = document.getElementById('pdfPageContent');
+    document.getElementById('zoomInBtn').addEventListener('click', () => {
+      currentZoom = Math.min(1.4, +(currentZoom + 0.1).toFixed(1));
+      pdfPageEl.style.transform = `scale(${currentZoom})`;
+      document.getElementById('zoomLevelText').textContent = `${Math.round(currentZoom * 100)}%`;
+    });
+    document.getElementById('zoomOutBtn').addEventListener('click', () => {
+      currentZoom = Math.max(0.8, +(currentZoom - 0.1).toFixed(1));
+      pdfPageEl.style.transform = `scale(${currentZoom})`;
+      document.getElementById('zoomLevelText').textContent = `${Math.round(currentZoom * 100)}%`;
+    });
+
+    document.querySelectorAll('.sec-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sec-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.panel).classList.add('active');
+      });
+    });
+
+    function getExamStorageKey(subjectName) {
+      return `abozaid_exam_${personalCode}_${subjectName}`;
+    }
+
+    function checkExamState(subjectName) {
+      clearInterval(examInterval);
+      clearInterval(waitInterval);
+      examInProgress = false;
+
+      const savedAttempt = JSON.parse(localStorage.getItem(getExamStorageKey(subjectName)) || 'null');
+      document.getElementById('examIntroBox').style.display = 'none';
+      document.getElementById('examActiveBox').style.display = 'none';
+      document.getElementById('examWaitBox').style.display = 'none';
+      document.getElementById('examResultBox').style.display = 'none';
+
+      if (savedAttempt && savedAttempt.completed) {
+        showFinalExamResult(savedAttempt.score, savedAttempt.total);
+      } else {
+        document.getElementById('examIntroBox').style.display = 'block';
+      }
+    }
+
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    document.getElementById('startExamBtn').addEventListener('click', () => {
+      const currentSubj = subjects[activeSubjectIndex];
+      const existingAttempt = JSON.parse(localStorage.getItem(getExamStorageKey(currentSubj)) || 'null');
+      if (existingAttempt && existingAttempt.completed) {
+        checkExamState(currentSubj);
+        return;
+      }
+
+      const data = getSubjectContent(currentSubj);
+      examInProgress = true;
+
+      localStorage.setItem(getExamStorageKey(currentSubj), JSON.stringify({
+        completed: true,
+        score: 0,
+        total: data.questions.length,
+        startedAt: new Date().toISOString()
+      }));
+
+      document.getElementById('examIntroBox').style.display = 'none';
+      document.getElementById('examActiveBox').style.display = 'block';
+      document.getElementById('examSubjectTitle').textContent = `امتحان مادة: ${currentSubj}`;
+
+      const qContainer = document.getElementById('questionsContainer');
+      qContainer.innerHTML = '';
+
+      data.questions.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.innerHTML = `
+          <h4>${item.q}</h4>
+          ${item.options.map((opt, oIdx) => `
+            <label class="option-label">
+              <input type="radio" name="q_${qIdx}" value="${oIdx}">
+              <span>${opt}</span>
+            </label>
+          `).join('')}
+        `;
+        qContainer.appendChild(card);
+      });
+
+      let remainingSeconds = 3600;
+      document.getElementById('examTimerDisplay').textContent = formatTime(remainingSeconds);
+
+      clearInterval(examInterval);
+      examInterval = setInterval(() => {
+        remainingSeconds--;
+        document.getElementById('examTimerDisplay').textContent = formatTime(remainingSeconds);
+        if (remainingSeconds <= 0) {
+          clearInterval(examInterval);
+          finishExam();
+        }
+      }, 1000);
+    });
+
+    function finishExam() {
+      clearInterval(examInterval);
+      examInProgress = false;
+
+      const currentSubj = subjects[activeSubjectIndex];
+      const data = getSubjectContent(currentSubj);
+
+      let score = 0;
+      data.questions.forEach((item, qIdx) => {
+        const chosen = document.querySelector(`input[name="q_${qIdx}"]:checked`);
+        if (chosen && parseInt(chosen.value, 10) === item.answer) {
+          score++;
+        }
+      });
+
+      const total = data.questions.length;
+
+      localStorage.setItem(getExamStorageKey(currentSubj), JSON.stringify({
+        completed: true,
+        score,
+        total,
+        submittedAt: new Date().toISOString()
+      }));
+
+      document.getElementById('examActiveBox').style.display = 'none';
+      document.getElementById('examWaitBox').style.display = 'block';
+
+      let waitLeft = 30;
+      document.getElementById('waitSecondsDisplay').textContent = waitLeft;
+
+      clearInterval(waitInterval);
+      waitInterval = setInterval(() => {
+        waitLeft--;
+        document.getElementById('waitSecondsDisplay').textContent = waitLeft;
+        if (waitLeft <= 0) {
+          clearInterval(waitInterval);
+          document.getElementById('examWaitBox').style.display = 'none';
+          showFinalExamResult(score, total);
+        }
+      }, 1000);
+    }
+
+    function showFinalExamResult(score, total) {
+      const percentage = total > 0 ? Math.round((score / total) * 100) : 0;
+      document.getElementById('examResultBox').style.display = 'block';
+      document.getElementById('finalScoreText').textContent = `${score} من ${total} (${percentage}%)`;
+
+      const msgEl = document.getElementById('finalFeedbackMessage');
+      if (percentage >= 75) {
+        msgEl.className = 'result-message high';
+        msgEl.textContent = 'ألف مبروك هذا التفوق المتميز. نهنئك على درجتك العالية ونتمنى لك دوام التقدم والنجاح.';
+      } else {
+        msgEl.className = 'result-message low';
+        msgEl.textContent = 'لا بأس، فكل خطوة في طريق التعلم تقربك من هدفك. راجع دروسك بهدوء وثق بقدرتك على تحقيق نتيجة أفضل في القادم بإذن الله.';
+      }
+    }
+
+    document.getElementById('submitExamBtn').addEventListener('click', finishExam);
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      clearInterval(examInterval);
+      clearInterval(waitInterval);
+      localStorage.removeItem('abozaid_active_session');
+      window.location.href = 'portal-entry.html';
+    });
+
+    renderSubjectsBar();
+    loadSubjectView();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة أبوزيد التعليمية | المهندس محمود أبوزيد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-card: #111827;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --primary: #2563eb;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --whatsapp: #22c55e;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg-dark) 60%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      margin: auto;
+      background: rgba(17, 24, 39, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .logo-box {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 20px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(37, 99, 235, 0.18));
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.15);
+    }
+
+    .logo-box svg {
+      width: 54px;
+      height: 54px;
+      color: var(--accent);
+    }
+
+    h1.platform-name {
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    h1.platform-name span {
+      color: var(--accent);
+    }
+
+    .designer-info {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 18px;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: 0.25s ease;
+    }
+
+    .contact-chip:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .contact-chip.whatsapp {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.35);
+      color: #86efac;
+    }
+
+    .contact-chip.whatsapp:hover {
+      background: rgba(34, 197, 94, 0.24);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto 32px;
+      line-height: 1.8;
+    }
+
+    .enter-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      color: #0b1120;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 15px 46px;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.3);
+      transition: 0.25s ease;
+    }
+
+    .enter-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px rgba(245, 158, 11, 0.42);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <!-- لوجو يعبر عن مهندس -->
+    <div class="logo-box" aria-label="لوجو مهندس">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 14a8 8 0 0 1 16 0" />
+        <path d="M12 6v4" />
+        <path d="M9.5 6.5L11 10" />
+        <path d="M14.5 6.5L13 10" />
+        <rect x="2.5" y="14" width="19" height="3.5" rx="1.5" />
+        <path d="M5 20.5h14" />
+      </svg>
+    </div>
+
+    <!-- اسم المنصة -->
+    <h1 class="platform-name">منصة <span>أبوزيد</span></h1>
+
+    <!-- اسم المصمم تحت اسم المنصة -->
+    <p class="designer-info">تصميم: المهندس محمود أبوزيد</p>
+
+    <!-- رقم التليفون ولينك الواتساب -->
+    <div class="contact-bar">
+      <a class="contact-chip" href="tel:+201063610185">
+        <span>📞</span>
+        <span dir="ltr">01063610185</span>
+      </a>
+
+      <a class="contact-chip whatsapp" href="https://wa.me/201063610185" target="_blank" rel="noopener noreferrer">
+        <span>💬</span>
+        <span>تواصل عبر واتساب</span>
+      </a>
+    </div>
+
+    <p class="subtitle">
+      منصة تعليمية متكاملة للمدرسين والأكاديميات لمراحل الابتدائي والإعدادي والثانوي — تنظيم، حماية، ومتابعة دقيقة.
+    </p>
+
+    <!-- زرار الدخول -->
+    <button class="enter-btn" id="enterBtn" type="button">
+      <span>دخول</span>
+      <span>←</span>
+    </button>
+  </main>
+
+  <footer>
+    منصة أبوزيد التعليمية — جميع الحقوق محفوظة © 2026
+  </footer>
+
+  <script>
+    document.getElementById('enterBtn').addEventListener('click', function () {
+      window.location.href = 'select-role.html';
+    });
+  </script>
+
+</body>
+</html>

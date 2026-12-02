@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحديد المرحلة الدراسية والمواد | منصة أبوزيد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-card: #111827;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --primary: #3b82f6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg-dark) 62%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 28px 16px 64px;
+    }
+
+    .wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .back-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .card {
+      background: rgba(17, 24, 39, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.42);
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .card-header h1 {
+      font-size: clamp(1.5rem, 3.6vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .card-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+
+    .section-block {
+      margin-bottom: 22px;
+    }
+
+    .section-label {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #f1f5f9;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .stage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stage-btn,
+    .sub-grade-btn {
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: rgba(11, 17, 32, 0.88);
+      color: #e2e8f0;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .stage-btn.active {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent);
+    }
+
+    .sub-grade-wrap {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(11, 17, 32, 0.65);
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+    }
+
+    .sub-grade-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .sub-grade-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sub-grade-btn.active {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.22);
+      color: #93c5fd;
+    }
+
+    .stage-subjects-hint {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: #93c5fd;
+      line-height: 1.7;
+    }
+
+    .count-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .count-select {
+      min-width: 190px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: rgba(11, 17, 32, 0.92);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .count-select:focus {
+      border-color: var(--accent);
+    }
+
+    .count-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .count-pill {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: rgba(11, 17, 32, 0.88);
+      color: #cbd5e1;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .count-pill.active {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.22);
+      color: #93c5fd;
+    }
+
+    .subjects-inputs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .subjects-inputs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .subject-field label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: rgba(11, 17, 32, 0.92);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.96rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .chip-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .error-msg {
+      display: none;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      color: #0b1120;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      padding: 15px 24px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.28);
+      transition: 0.2s;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+    <div class="top-bar">
+      <div class="brand">منصة <span>أبوزيد</span> — المهندس محمود أبوزيد</div>
+      <a href="account-info.html" class="back-link">→ بيانات الحساب</a>
+    </div>
+
+    <main class="card">
+      <header class="card-header">
+        <h1 id="welcomeHeading">تحديد المرحلة الدراسية والمواد</h1>
+        <p id="welcomeSubtext">
+          حدّد المرحلة الدراسية وعدد المواد (من مادة واحدة إلى 6 مواد) لإنشاء المواد واللينك الخاص بك.
+        </p>
+      </header>
+
+      <div class="error-msg" id="errorBox"></div>
+
+      <form id="setupForm" novalidate>
+        <div class="section-block">
+          <span class="section-label">المرحلة الدراسية</span>
+          <div class="stage-grid">
+            <button type="button" class="stage-btn" data-stage="ابتدائي">ابتدائي</button>
+            <button type="button" class="stage-btn" data-stage="إعدادي">إعدادي</button>
+            <button type="button" class="stage-btn active" data-stage="ثانوي">ثانوي</button>
+          </div>
+
+          <div class="sub-grade-wrap" id="primaryGradeWrap">
+            <span style="font-size:0.88rem;font-weight:700;color:#cbd5e1;">صفوف المرحلة الابتدائية:</span>
+            <div class="sub-grade-grid">
+              <button type="button" class="sub-grade-btn active" data-subgrade="أولى - تانية - تالتة ابتدائي">
+                أولى / تانية / تالتة ابتدائي (عربي - رياضة - إنجليزي)
+              </button>
+              <button type="button" class="sub-grade-btn" data-subgrade="رابعة - خامسة - سادسة ابتدائي">
+                رابعة / خامسة / سادسة ابتدائي (+ علوم ودراسات)
+              </button>
+            </div>
+          </div>
+
+          <div class="stage-subjects-hint" id="stageHint"></div>
+        </div>
+
+        <div class="section-block">
+          <label for="subjectsCountSelect" class="section-label">هتشتغل على كام مادة؟ (من 1 إلى 6 مواد)</label>
+          <div class="count-row">
+            <select id="subjectsCountSelect" class="count-select">
+              <option value="1">مادة واحدة (1)</option>
+              <option value="2">مادتين (2)</option>
+              <option value="3">3 مواد</option>
+              <option value="4">4 مواد</option>
+              <option value="5">5 مواد</option>
+              <option value="6">6 مواد</option>
+            </select>
+
+            <div class="count-pills">
+              <button type="button" class="count-pill" data-count="1">1</button>
+              <button type="button" class="count-pill active" data-count="2">2</button>
+              <button type="button" class="count-pill" data-count="3">3</button>
+              <button type="button" class="count-pill" data-count="4">4</button>
+              <button type="button" class="count-pill" data-count="5">5</button>
+              <button type="button" class="count-pill" data-count="6">6</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <span class="section-label">أسماء المواد التي ستظهر في مساحتك للطلاب</span>
+          <div class="subjects-inputs" id="subjectsInputsContainer"></div>
+        </div>
+
+        <button type="submit" class="submit-btn">إنشاء المواد واللينك الخاص بي ←</button>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    const ORDINALS = [
+      'المادة الأولى',
+      'المادة الثانية',
+      'المادة الثالثة',
+      'المادة الرابعة',
+      'المادة الخامسة',
+      'المادة السادسة'
+    ];
+
+    const STAGE_SUBJECTS = {
+      primaryLower: {
+        hint: 'مواد أولى وتانية وتالتة ابتدائي: عربي، رياضة، إنجليزي.',
+        list: ['عربي', 'رياضة', 'إنجليزي']
+      },
+      primaryUpper: {
+        hint: 'مواد رابعة وخامسة وسادسة ابتدائي: عربي، رياضة، إنجليزي، علوم، دراسات.',
+        list: ['عربي', 'رياضة', 'إنجليزي', 'علوم', 'دراسات']
+      },
+      prep: {
+        hint: 'مواد المرحلة الإعدادية: عربي، رياضة، إنجليزي، علوم، دراسات.',
+        list: ['عربي', 'رياضة', 'إنجليزي', 'علوم', 'دراسات']
+      },
+      secondary: {
+        hint: 'مواد المرحلة الثانوية: عربي، رياضة، فيزياء، كيمياء، فلسفة، فرنساوي، إيطالي، تاريخ، جغرافيا، أحياء، جيولوجيا، علم نفس.',
+        list: [
+          'عربي', 'رياضة', 'فيزياء', 'كيمياء', 'فلسفة', 'فرنساوي',
+          'إيطالي', 'تاريخ', 'جغرافيا', 'أحياء', 'جيولوجيا', 'علم نفس'
+        ]
+      }
+    };
+
+    const existingSpace = JSON.parse(localStorage.getItem('abozaid_space') || '{}');
+
+    if (existingSpace.ownerName) {
+      document.getElementById('welcomeHeading').textContent = `مرحباً ${existingSpace.ownerName}`;
+      document.getElementById('welcomeSubtext').textContent =
+        `حدّد المرحلة الدراسية وعدد المواد (من مادة واحدة إلى 6 مواد) لإنشاء المواد واللينك الخاص بـ ${existingSpace.roleLabel || 'مساحتك'}.`;
+    }
+
+    let selectedStage = existingSpace.stage || 'ثانوي';
+    let selectedPrimaryGroup = existingSpace.primaryGroup || 'primaryLower';
+    let savedSubjects = Array.isArray(existingSpace.subjects) && existingSpace.subjects.length
+      ? existingSpace.subjects.slice(0, 6)
+      : ['', ''];
+    let subjectsCount = Math.min(6, Math.max(1, existingSpace.subjectsCount || savedSubjects.length || 2));
+
+    function getCurrentStageConfig() {
+      if (selectedStage === 'ابتدائي') {
+        return selectedPrimaryGroup === 'primaryUpper'
+          ? STAGE_SUBJECTS.primaryUpper
+          : STAGE_SUBJECTS.primaryLower;
+      }
+      if (selectedStage === 'إعدادي') {
+        return STAGE_SUBJECTS.prep;
+      }
+      return STAGE_SUBJECTS.secondary;
+    }
+
+    function syncStageUI() {
+      document.querySelectorAll('.stage-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.stage === selectedStage);
+      });
+
+      const primaryWrap = document.getElementById('primaryGradeWrap');
+      primaryWrap.style.display = selectedStage === 'ابتدائي' ? 'block' : 'none';
+
+      document.querySelectorAll('.sub-grade-btn').forEach(btn => {
+        const isUpper = btn.dataset.subgrade.includes('رابعة');
+        const active = (isUpper && selectedPrimaryGroup === 'primaryUpper') ||
+          (!isUpper && selectedPrimaryGroup === 'primaryLower');
+        btn.classList.toggle('active', active);
+      });
+
+      document.getElementById('stageHint').textContent = getCurrentStageConfig().hint;
+    }
+
+    function syncCountControls() {
+      document.getElementById('subjectsCountSelect').value = String(subjectsCount);
+      document.querySelectorAll('.count-pill').forEach(pill => {
+        pill.classList.toggle('active', parseInt(pill.dataset.count, 10) === subjectsCount);
+      });
+    }
+
+    function collectCurrentValues() {
+      document.querySelectorAll('.subject-name-input').forEach((inp, idx) => {
+        savedSubjects[idx] = inp.value;
+      });
+    }
+
+    function renderSubjectInputs() {
+      const container = document.getElementById('subjectsInputsContainer');
+      container.innerHTML = '';
+
+      const stageList = getCurrentStageConfig().list;
+
+      for (let i = 0; i < subjectsCount; i++) {
+        const field = document.createElement('div');
+        field.className = 'subject-field';
+
+        const label = document.createElement('label');
+        label.setAttribute('for', `subject_${i}`);
+        label.textContent = ORDINALS[i];
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.id = `subject_${i}`;
+        input.className = 'form-control subject-name-input';
+        input.placeholder = `مثال: ${stageList[i % stageList.length]}`;
+        input.value = savedSubjects[i] || '';
+        input.addEventListener('input', () => {
+          savedSubjects[i] = input.value;
+        });
+
+        const chips = document.createElement('div');
+        chips.className = 'quick-chips';
+        stageList.forEach(subName => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'chip-btn';
+          chip.textContent = subName;
+          chip.addEventListener('click', () => {
+            input.value = subName;
+            savedSubjects[i] = subName;
+          });
+          chips.appendChild(chip);
+        });
+
+        field.appendChild(label);
+        field.appendChild(input);
+        field.appendChild(chips);
+        container.appendChild(field);
+      }
+    }
+
+    document.querySelectorAll('.stage-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        collectCurrentValues();
+        selectedStage = btn.dataset.stage;
+        syncStageUI();
+        renderSubjectInputs();
+      });
+    });
+
+    document.querySelectorAll('.sub-grade-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        collectCurrentValues();
+        selectedPrimaryGroup = btn.dataset.subgrade.includes('رابعة')
+          ? 'primaryUpper'
+          : 'primaryLower';
+        syncStageUI();
+        renderSubjectInputs();
+      });
+    });
+
+    function setSubjectsCount(newCount) {
+      collectCurrentValues();
+      subjectsCount = Math.min(6, Math.max(1, parseInt(newCount, 10) || 1));
+      syncCountControls();
+      renderSubjectInputs();
+    }
+
+    document.getElementById('subjectsCountSelect').addEventListener('change', function () {
+      setSubjectsCount(this.value);
+    });
+
+    document.querySelectorAll('.count-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        setSubjectsCount(pill.dataset.count);
+      });
+    });
+
+    const errorBox = document.getElementById('errorBox');
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = 'block';
+    }
+
+    document.getElementById('setupForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      errorBox.style.display = 'none';
+      collectCurrentValues();
+
+      const activeSubjects = savedSubjects
+        .slice(0, subjectsCount)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      if (activeSubjects.length !== subjectsCount) {
+        showError(`يرجى إدخال أسماء جميع المواد المختارة (${subjectsCount} من ${subjectsCount}).`);
+        return;
+      }
+
+      const slugBase = (existingSpace.ownerName || 'abozaid')
+        .toLowerCase()
+        .replace(/[^a-z0-9\u0600-\u06FF]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'space';
+
+      const spaceCode = existingSpace.spaceSlug || `${slugBase}-${Math.floor(100 + Math.random() * 900)}`;
+      const existingCodes = existingSpace.codes || {
+        teacherCode: `TCH-${Math.floor(10000 + Math.random() * 89999)}`,
+        assistantCode: `AST-${Math.floor(1000 + Math.random() * 8999)}`,
+        adminCode: `ADM-${Math.floor(1000 + Math.random() * 8999)}`,
+        studentCodes: ['STU-1001', 'STU-1002', 'STU-1003']
+      };
+
+      const updatedSpace = {
+        ...existingSpace,
+        stage: selectedStage,
+        primaryGroup: selectedStage === 'ابتدائي' ? selectedPrimaryGroup : null,
+        subjectsCount,
+        subjects: activeSubjects,
+        spaceSlug: spaceCode,
+        portalLink: `portal-entry.html?space=${encodeURIComponent(spaceCode)}`,
+        codes: existingCodes,
+        setupCompletedAt: new Date().toISOString()
+      };
+
+      localStorage.setItem('abozaid_space', JSON.stringify(updatedSpace));
+      window.location.href = 'portal-entry.html';
+    });
+
+    syncStageUI();
+    syncCountControls();
+    renderSubjectInputs();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة تحكم الأدمن والأسيستنت | منصة أبوزيد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-card: #111827;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --primary: #3b82f6;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg-dark) 62%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px 16px 70px;
+    }
+
+    .wrapper {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+    }
+
+    .header-info h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .header-info p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      color: #0b1120;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #052e16;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.38);
+    }
+
+    .bar-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 18px;
+      margin-bottom: 20px;
+    }
+
+    .bar-card label {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+
+    .subject-select {
+      min-width: 190px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: rgba(11, 17, 32, 0.95);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .codes-summary {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    .code-tag {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-weight: 700;
+    }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 860px) {
+      .hub-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hub-card {
+      background: rgba(17, 24, 39, 0.94);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: 0.2s;
+    }
+
+    .hub-card.active-panel {
+      border-color: var(--accent);
+      box-shadow: 0 14px 34px rgba(245, 158, 11, 0.14);
+    }
+
+    .hub-card h2 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hub-card p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    .hub-count {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #93c5fd;
+      margin-top: 8px;
+    }
+
+    .hub-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .workspace-panel {
+      background: rgba(17, 24, 39, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 22px;
+      margin-bottom: 24px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .panel-header h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 650px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #e2e8f0;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: rgba(11, 17, 32, 0.92);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+    }
+
+    .file-drop-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1.5px dashed rgba(59, 130, 246, 0.55);
+      background: rgba(59, 130, 246, 0.1);
+      color: #93c5fd;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .items-list {
+      margin-top: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(11, 17, 32, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      flex-wrap: wrap;
+    }
+
+    .item-meta strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .item-meta span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 920px) {
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .box {
+      background: rgba(17, 24, 39, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .box h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .generated-code-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th {
+      color: var(--text-muted);
+      font-weight: 800;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #16a34a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: none;
+      z-index: 99;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+    <header class="top-header">
+      <div class="header-info">
+        <h1 id="dashTitle">لوحة تحكم منصة أبوزيد</h1>
+        <p id="dashSubtitle">إدارة الفيديوهات، ملفات PDF، الامتحانات، وأكواد الطلاب بسهولة</p>
+      </div>
+      <div class="header-actions">
+        <a href="student-content.html" class="btn btn-primary">👁 معاينة محتوى الطالب</a>
+        <a href="portal-entry.html" class="btn btn-primary">🔑 بوابة الدخول</a>
+        <button type="button" class="btn btn-danger" id="logoutBtn">تسجيل خروج</button>
+      </div>
+    </header>
+
+    <section class="bar-card" id="studentPortalShareBar">
+      <div style="flex: 1; min-width: 240px;">
+        <label for="studentPortalLinkInput" style="display:block; margin-bottom:6px;">
+          🔗 لينك دخول الطلاب للمنصة (أرسله للطلاب لفتح المنصة):
+        </label>
+        <input
+          type="text"
+          id="studentPortalLinkInput"
+          class="form-control"
+          readonly
+          dir="ltr"
+          style="background: rgba(11, 17, 32, 0.95); color: #93c5fd; font-weight: 700;"
+        />
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end;">
+        <button type="button" class="btn btn-accent" id="copyPortalLinkBtn">📋 نسخ اللينك</button>
+        <a id="openPortalLinkBtn" href="portal-entry.html" target="_blank" class="btn btn-primary">↗ فتح البوابة</a>
+      </div>
+    </section>
+
+    <section class="bar-card">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <label for="activeGradeSelect">الصف الدراسي:</label>
+        <select id="activeGradeSelect" class="subject-select"></select>
+
+        <label for="activeSubjectSelect">المادة:</label>
+        <select id="activeSubjectSelect" class="subject-select"></select>
+      </div>
+      <div class="codes-summary" id="codesSummary"></div>
+    </section>
+
+    <section class="hub-grid">
+      <div class="hub-card active-panel" id="card-videos">
+        <div>
+          <h2>🎬 الفيديوهات</h2>
+          <p>ارفع أكثر من فيديو دفعة واحدة من جهازك أو أضف روابط Google Drive للصف والمادة المختارة.</p>
+          <div class="hub-count" id="videosCountLabel">0 فيديو مضاف</div>
+        </div>
+        <div class="hub-btns">
+          <button type="button" class="btn btn-accent" onclick="switchPanel('videos')">+ رفع / إدارة الفيديوهات</button>
+        </div>
+      </div>
+
+      <div class="hub-card" id="card-pdfs">
+        <div>
+          <h2>📄 ملفات PDF والكتب</h2>
+          <p>ارفع أكثر من ملف PDF دفعة واحدة أو أضف رابط كتاب / مذكرة لتظهر في عارض الطالب.</p>
+          <div class="hub-count" id="pdfsCountLabel">0 ملف PDF مضاف</div>
+        </div>
+        <div class="hub-btns">
+          <button type="button" class="btn btn-accent" onclick="switchPanel('pdfs')">+ رفع / إدارة PDF</button>
+        </div>
+      </div>
+
+      <div class="hub-card" id="card-exams">
+        <div>
+          <h2>📝 الامتحانات</h2>
+          <p>أضف أسئلة الاختيار من متعدد وحدد مدة الامتحان (ساعة / محاولة واحدة / نتيجة بعد 30 ثانية).</p>
+          <div class="hub-count" id="examsCountLabel">0 سؤال مضاف</div>
+        </div>
+        <div class="hub-btns">
+          <button type="button" class="btn btn-accent" onclick="switchPanel('exams')">+ إضافة / إدارة الامتحان</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace-panel" id="panel-videos">
+      <div class="panel-header">
+        <h3>🎬 رفع وإدارة فيديوهات الصف والمادة</h3>
+        <span style="font-size:0.85rem;color:#94a3b8;">يمكنك تحديد أكثر من فيديو مرة واحدة</span>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label>اختيار ملفات فيديو متعددة من الجهاز</label>
+          <label class="file-drop-btn" for="multiVideoInput">
+            📁 اختر فيديو أو أكثر (MP4 / WebM)
+          </label>
+          <input type="file" id="multiVideoInput" accept="video/*" multiple style="display:none;" />
+        </div>
+
+        <div class="form-field">
+          <label for="videoTitleInput">عنوان الدرس (اختياري عند الرفع المتعدد)</label>
+          <input type="text" id="videoTitleInput" class="form-control" placeholder="مثال: المحاضرة الأولى — شرح الفصل الأول" />
+        </div>
+
+        <div class="form-field">
+          <label for="videoUrlInput">أو رابط فيديو مباشر / Google Drive</label>
+          <input type="url" id="videoUrlInput" class="form-control" dir="ltr" placeholder="https://drive.google.com/file/d/.../preview" />
+        </div>
+
+        <div class="form-field">
+          <label for="videoDurationInput">مدة الفيديو</label>
+          <input type="text" id="videoDurationInput" class="form-control" placeholder="مثال: 45 دقيقة أو 1 ساعة" />
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-success" id="addVideoLinkBtn">+ حفظ رابط الفيديو</button>
+
+      <div class="item-row" id="deleteVideosBox" style="margin-top: 14px; background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.3);">
+        <div class="item-meta">
+          <strong style="color: #fca5a5;">🗑️ خانة حذف الفيديوهات</strong>
+          <span>اختر فيديو معين لحذفه أو امسح كل فيديوهات الصف والمادة الحالية</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <select id="selectVideoToDelete" class="subject-select" style="min-width: 210px;">
+            <option value="">اختر فيديو لحذفه...</option>
+          </select>
+          <button type="button" class="btn btn-danger" id="deleteSelectedVideoBtn">حذف الفيديو المحدد</button>
+          <button type="button" class="btn btn-danger" id="clearAllVideosBtn">حذف كل الفيديوهات</button>
+        </div>
+      </div>
+
+      <div class="items-list" id="videosList"></div>
+    </section>
+
+    <section class="workspace-panel" id="panel-pdfs" style="display:none;">
+      <div class="panel-header">
+        <h3>📄 رفع وإدارة ملفات PDF للصف والمادة</h3>
+        <span style="font-size:0.85rem;color:#94a3b8;">يمكنك تحديد أكثر من ملف PDF مرة واحدة</span>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label>اختيار ملفات PDF متعددة من الجهاز</label>
+          <label class="file-drop-btn" for="multiPdfInput">
+            📁 اختر ملف PDF أو أكثر
+          </label>
+          <input type="file" id="multiPdfInput" accept="application/pdf,.pdf" multiple style="display:none;" />
+        </div>
+
+        <div class="form-field">
+          <label for="pdfTitleInput">عنوان الكتاب / المذكرة</label>
+          <input type="text" id="pdfTitleInput" class="form-control" placeholder="مثال: مذكرة المراجعة النهائية" />
+        </div>
+
+        <div class="form-field" style="grid-column: 1 / -1;">
+          <label for="pdfUrlInput">أو رابط ملف PDF / Google Drive</label>
+          <input type="url" id="pdfUrlInput" class="form-control" dir="ltr" placeholder="https://drive.google.com/file/d/.../preview" />
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-success" id="addPdfLinkBtn">+ حفظ ملف / رابط PDF</button>
+
+      <div class="items-list" id="pdfsList"></div>
+    </section>
+
+    <section class="workspace-panel" id="panel-exams" style="display:none;">
+      <div class="panel-header">
+        <h3>📝 إضافة أسئلة الامتحان للصف والمادة</h3>
+        <span style="font-size:0.85rem;color:#94a3b8;">الامتحان مدته ساعة — محاولة واحدة — النتيجة بعد 30 ثانية</span>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field" style="grid-column: 1 / -1;">
+          <label for="questionTextInput">نص السؤال</label>
+          <input type="text" id="questionTextInput" class="form-control" placeholder="اكتب سؤال الامتحان هنا..." />
+        </div>
+
+        <div class="form-field" style="grid-column: 1 / -1;">
+          <label for="optionsInput">الاختيارات (افصل بين كل اختيار بعلامة | )</label>
+          <input type="text" id="optionsInput" class="form-control" placeholder="الاختيار الأول | الاختيار الثاني | الاختيار الثالث | الاختيار الرابع" />
+        </div>
+
+        <div class="form-field">
+          <label for="correctIndexSelect">رقم الاختيار الصحيح</label>
+          <select id="correctIndexSelect" class="form-control">
+            <option value="0">الاختيار الأول (1)</option>
+            <option value="1">الاختيار الثاني (2)</option>
+            <option value="2">الاختيار الثالث (3)</option>
+            <option value="3">الاختيار الرابع (4)</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-success" id="addQuestionBtn">+ إضافة السؤال للامتحان</button>
+
+      <div class="items-list" id="questionsList"></div>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="box">
+        <h3>🎟️ توليد كود طالب جديد</h3>
+        <p style="font-size:0.86rem;color:#94a3b8;margin-bottom:12px;">
+          إنشاء كود دخول فوري للطالب وربطه بقاعدة السداد حتى يوم 5 وحد أقصى جهازين.
+        </p>
+        <div class="form-field" style="margin-bottom:12px;">
+          <label for="newStudentName">اسم الطالب (اختياري)</label>
+          <input type="text" id="newStudentName" class="form-control" placeholder="مثال: محمود أحمد" />
+        </div>
+        <button type="button" class="btn btn-accent" style="width:100%;justify-content:center;" id="generateStudentCodeBtn">
+          توليد كود طالب جديد
+        </button>
+        <div class="generated-code-box" id="generatedCodeBox"></div>
+      </div>
+
+      <div class="box">
+        <h3>👥 متابعة أكواد الطلاب والأجهزة والاشتراك (قاعدة يوم 5)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>كود الطالب</th>
+                <th>الاسم</th>
+                <th>الأجهزة (حد أقصى 2)</th>
+                <th>الاشتراك</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    const DEFAULT_SUBJECTS = ['الفيزياء', 'الكيمياء'];
+    let spaceData = JSON.parse(localStorage.getItem('abozaid_space') || '{}');
+
+    if (!Array.isArray(spaceData.subjects) || !spaceData.subjects.length) {
+      spaceData.subjects = DEFAULT_SUBJECTS;
+    }
+
+    if (!spaceData.spaceSlug) {
+      spaceData.spaceSlug = `abozaid-${Math.floor(100 + Math.random() * 900)}`;
+    }
+
+    if (!spaceData.codes) {
+      spaceData.codes = {
+        teacherCode: 'TCH-27867',
+        assistantCode: 'AST-4120',
+        adminCode: 'ADM-9015'
+      };
+    }
+
+    if (!spaceData.contentBySubject) {
+      spaceData.contentBySubject = {};
+    }
+
+    if (!Array.isArray(spaceData.students) || !spaceData.students.length) {
+      spaceData.students = [
+        { code: 'STU-1001', name: 'طالب تجريبي 1', devices: 1, paid: true },
+        { code: 'STU-1002', name: 'طالب تجريبي 2', devices: 2, paid: true }
+      ];
+    }
+
+    function getGradesForStage() {
+      const stage = spaceData.stage || 'ثانوي';
+      if (stage === 'ابتدائي') {
+        if (spaceData.primaryGroup === 'primaryUpper') {
+          return ['رابعة ابتدائي', 'خامسة ابتدائي', 'سادسة ابتدائي'];
+        }
+        return ['أولى ابتدائي', 'تانية ابتدائي', 'تالتة ابتدائي'];
+      }
+      if (stage === 'إعدادي') {
+        return ['أولى إعدادي', 'تانية إعدادي', 'تالتة إعدادي'];
+      }
+      return ['أولى ثانوي', 'تانية ثانوي', 'تالتة ثانوي'];
+    }
+
+    const gradeOptions = getGradesForStage();
+    let currentGrade = gradeOptions[0];
+    let currentSubject = spaceData.subjects[0];
+
+    function getBucketKey() {
+      return `${currentGrade} — ${currentSubject}`;
+    }
+
+    function saveSpace() {
+      localStorage.setItem('abozaid_space', JSON.stringify(spaceData));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastBox');
+      toast.textContent = msg;
+      toast.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.style.display = 'none';
+      }, 2500);
+    }
+
+    function buildStudentPortalUrl() {
+      const slug = spaceData.spaceSlug || 'abozaid-space';
+      const baseHref = window.location.href.split('?')[0];
+      const folderUrl = baseHref.substring(0, baseHref.lastIndexOf('/') + 1);
+      return `${folderUrl}portal-entry.html?space=${encodeURIComponent(slug)}`;
+    }
+
+    function renderStudentPortalShareBox() {
+      const linkUrl = buildStudentPortalUrl();
+      spaceData.portalLink = linkUrl;
+      saveSpace();
+      const inputEl = document.getElementById('studentPortalLinkInput');
+      const openBtn = document.getElementById('openPortalLinkBtn');
+      if (inputEl) inputEl.value = linkUrl;
+      if (openBtn) openBtn.href = linkUrl;
+    }
+
+    function ensureBucket() {
+      const key = getBucketKey();
+      if (!spaceData.contentBySubject[key]) {
+        spaceData.contentBySubject[key] = {
+          videos: [],
+          pdfs: [],
+          questions: []
+        };
+      }
+      return spaceData.contentBySubject[key];
+    }
+
+    function switchPanel(panelName) {
+      ['videos', 'pdfs', 'exams'].forEach(name => {
+        document.getElementById(`panel-${name}`).style.display = name === panelName ? 'block' : 'none';
+        document.getElementById(`card-${name}`).classList.toggle('active-panel', name === panelName);
+      });
+    }
+
+    function syncVideoDeleteControls(videos) {
+      const selectEl = document.getElementById('selectVideoToDelete');
+      if (!selectEl) return;
+
+      selectEl.innerHTML = '<option value="">اختر فيديو لحذفه...</option>';
+      videos.forEach((v, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = `${idx + 1} - ${v.title}`;
+        selectEl.appendChild(opt);
+      });
+    }
+
+    function renderHeaderAndSelectors() {
+      const ownerLabel = spaceData.ownerName || 'منصة أبوزيد';
+      const stageLabel = spaceData.stage || 'ثانوي';
+      document.getElementById('dashTitle').textContent = `لوحة تحكم — ${ownerLabel}`;
+      document.getElementById('dashSubtitle').textContent =
+        `المرحلة: ${stageLabel} • عدد المواد: ${spaceData.subjects.length} • بإشراف المهندس محمود أبوزيد`;
+
+      renderStudentPortalShareBox();
+
+      const gradeSelect = document.getElementById('activeGradeSelect');
+      gradeSelect.innerHTML = '';
+      gradeOptions.forEach(gr => {
+        const opt = document.createElement('option');
+        opt.value = gr;
+        opt.textContent = gr;
+        if (gr === currentGrade) opt.selected = true;
+        gradeSelect.appendChild(opt);
+      });
+
+      const subjectSelect = document.getElementById('activeSubjectSelect');
+      subjectSelect.innerHTML = '';
+      spaceData.subjects.forEach(sub => {
+        const opt = document.createElement('option');
+        opt.value = sub;
+        opt.textContent = sub;
+        if (sub === currentSubject) opt.selected = true;
+        subjectSelect.appendChild(opt);
+      });
+
+      document.getElementById('codesSummary').innerHTML = `
+        <span class="code-tag">كود المدرس: ${spaceData.codes.teacherCode}</span>
+        <span class="code-tag">كود الأسيستنت: ${spaceData.codes.assistantCode}</span>
+        <span class="code-tag">كود الإدارة: ${spaceData.codes.adminCode}</span>
+      `;
+    }
+
+    function renderLists() {
+      const bucket = ensureBucket();
+      const labelTarget = `${currentGrade} — ${currentSubject}`;
+
+      document.getElementById('videosCountLabel').textContent = `${bucket.videos.length} فيديو مضاف في (${labelTarget})`;
+      document.getElementById('pdfsCountLabel').textContent = `${bucket.pdfs.length} ملف PDF مضاف في (${labelTarget})`;
+      document.getElementById('examsCountLabel').textContent = `${bucket.questions.length} سؤال مضاف في (${labelTarget})`;
+
+      const vList = document.getElementById('videosList');
+      vList.innerHTML = bucket.videos.length
+        ? bucket.videos.map((v, idx) => `
+          <div class="item-row">
+            <div class="item-meta">
+              <strong>${v.title}</strong>
+              <span>${labelTarget} • ${v.duration || 'فيديو محمي'} — ${v.sourceType || 'رابط/ملف'}</span>
+            </div>
+            <button type="button" class="btn btn-danger" onclick="deleteItem('videos', ${idx})">حذف</button>
+          </div>
+        `).join('')
+        : `<p style="color:#94a3b8;font-size:0.88rem;">لا توجد فيديوهات مضافة لـ (${labelTarget}) بعد.</p>`;
+
+      const pList = document.getElementById('pdfsList');
+      pList.innerHTML = bucket.pdfs.length
+        ? bucket.pdfs.map((p, idx) => `
+          <div class="item-row">
+            <div class="item-meta">
+              <strong>${p.title}</strong>
+              <span>${labelTarget} • ${p.sourceType || 'ملف PDF'}</span>
+            </div>
+            <button type="button" class="btn btn-danger" onclick="deleteItem('pdfs', ${idx})">حذف</button>
+          </div>
+        `).join('')
+        : `<p style="color:#94a3b8;font-size:0.88rem;">لا توجد ملفات PDF مضافة لـ (${labelTarget}) بعد.</p>`;
+
+      const qList = document.getElementById('questionsList');
+      qList.innerHTML = bucket.questions.length
+        ? bucket.questions.map((q, idx) => `
+          <div class="item-row">
+            <div class="item-meta">
+              <strong>${idx + 1}. ${q.question}</strong>
+              <span>${labelTarget} • الاختيارات: ${q.options.join(' | ')} — الصحيح: ${q.options[q.correctIndex] || ''}</span>
+            </div>
+            <button type="button" class="btn btn-danger" onclick="deleteItem('questions', ${idx})">حذف</button>
+          </div>
+        `).join('')
+        : `<p style="color:#94a3b8;font-size:0.88rem;">لا توجد أسئلة مضافة لـ (${labelTarget}) بعد.</p>`;
+
+      syncVideoDeleteControls(bucket.videos);
+    }
+
+    function deleteItem(type, index) {
+      const bucket = ensureBucket();
+      bucket[type].splice(index, 1);
+      saveSpace();
+      renderLists();
+      showToast('تم الحذف بنجاح');
+    }
+
+    document.getElementById('deleteSelectedVideoBtn').addEventListener('click', () => {
+      const selectEl = document.getElementById('selectVideoToDelete');
+      const idx = parseInt(selectEl.value, 10);
+      if (Number.isNaN(idx)) {
+        showToast('اختر الفيديو أولاً من قائمة الحذف');
+        return;
+      }
+      deleteItem('videos', idx);
+    });
+
+    document.getElementById('clearAllVideosBtn').addEventListener('click', () => {
+      const bucket = ensureBucket();
+      if (!bucket.videos.length) {
+        showToast('لا توجد فيديوهات لحذفها');
+        return;
+      }
+      bucket.videos = [];
+      saveSpace();
+      renderLists();
+      showToast('تم حذف جميع فيديوهات الصف والمادة');
+    });
+
+    document.getElementById('copyPortalLinkBtn').addEventListener('click', async () => {
+      const linkUrl = buildStudentPortalUrl();
+      try {
+        await navigator.clipboard.writeText(linkUrl);
+        showToast('تم نسخ لينك دخول الطلاب بنجاح');
+      } catch {
+        const inputEl = document.getElementById('studentPortalLinkInput');
+        inputEl.select();
+        document.execCommand('copy');
+        showToast('تم نسخ لينك دخول الطلاب');
+      }
+    });
+
+    document.getElementById('multiVideoInput').addEventListener('change', function (e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const bucket = ensureBucket();
+      const customTitle = document.getElementById('videoTitleInput').value.trim();
+
+      files.forEach(file => {
+        const objectUrl = URL.createObjectURL(file);
+        bucket.videos.push({
+          title: files.length === 1 && customTitle ? customTitle : file.name.replace(/\.[^/.]+$/, ''),
+          url: objectUrl,
+          duration: document.getElementById('videoDurationInput').value.trim() || 'درس فيديو',
+          sourceType: `ملف محلي (${(file.size / (1024 * 1024)).toFixed(1)} MB)`
+        });
+      });
+
+      saveSpace();
+      renderLists();
+      showToast(`تمت إضافة ${files.length} فيديو إلى ${currentGrade} — ${currentSubject}`);
+      e.target.value = '';
+    });
+
+    document.getElementById('addVideoLinkBtn').addEventListener('click', () => {
+      const title = document.getElementById('videoTitleInput').value.trim();
+      const url = document.getElementById('videoUrlInput').value.trim();
+      const duration = document.getElementById('videoDurationInput').value.trim();
+
+      if (!title || !url) {
+        showToast('يرجى إدخال عنوان الفيديو والرابط');
+        return;
+      }
+
+      const bucket = ensureBucket();
+      bucket.videos.push({
+        title,
+        url,
+        duration: duration || 'درس محدد',
+        sourceType: url.includes('drive.google.com') ? 'Google Drive' : 'رابط خارجي'
+      });
+
+      saveSpace();
+      renderLists();
+      document.getElementById('videoTitleInput').value = '';
+      document.getElementById('videoUrlInput').value = '';
+      showToast('تم حفظ الفيديو');
+    });
+
+    document.getElementById('multiPdfInput').addEventListener('change', function (e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const bucket = ensureBucket();
+      const customTitle = document.getElementById('pdfTitleInput').value.trim();
+
+      files.forEach(file => {
+        const objectUrl = URL.createObjectURL(file);
+        bucket.pdfs.push({
+          title: files.length === 1 && customTitle ? customTitle : file.name.replace(/\.pdf$/i, ''),
+          url: objectUrl,
+          sourceType: `PDF محلي (${(file.size / 1024).toFixed(0)} KB)`
+        });
+      });
+
+      saveSpace();
+      renderLists();
+      showToast(`تمت إضافة ${files.length} ملف PDF إلى ${currentGrade} — ${currentSubject}`);
+      e.target.value = '';
+    });
+
+    document.getElementById('addPdfLinkBtn').addEventListener('click', () => {
+      const title = document.getElementById('pdfTitleInput').value.trim();
+      const url = document.getElementById('pdfUrlInput').value.trim();
+
+      if (!title || !url) {
+        showToast('يرجى إدخال عنوان الكتاب ورابط PDF');
+        return;
+      }
+
+      const bucket = ensureBucket();
+      bucket.pdfs.push({
+        title,
+        url,
+        sourceType: url.includes('drive.google.com') ? 'Google Drive PDF' : 'رابط PDF'
+      });
+
+      saveSpace();
+      renderLists();
+      document.getElementById('pdfTitleInput').value = '';
+      document.getElementById('pdfUrlInput').value = '';
+      showToast('تم حفظ ملف PDF');
+    });
+
+    document.getElementById('addQuestionBtn').addEventListener('click', () => {
+      const question = document.getElementById('questionTextInput').value.trim();
+      const rawOptions = document.getElementById('optionsInput').value.trim();
+      const correctIndex = parseInt(document.getElementById('correctIndexSelect').value, 10) || 0;
+
+      const options = rawOptions.split('|').map(o => o.trim()).filter(Boolean);
+      if (!question || options.length < 2) {
+        showToast('اكتب السؤال واختر اختيارين على الأقل مفصولين بـ |');
+        return;
+      }
+
+      const bucket = ensureBucket();
+      bucket.questions.push({
+        question,
+        options,
+        correctIndex: Math.min(correctIndex, options.length - 1)
+      });
+
+      saveSpace();
+      renderLists();
+      document.getElementById('questionTextInput').value = '';
+      document.getElementById('optionsInput').value = '';
+      showToast('تمت إضافة السؤال للامتحان');
+    });
+
+    document.getElementById('generateStudentCodeBtn').addEventListener('click', () => {
+      const name = document.getElementById('newStudentName').value.trim() || `طالب ${spaceData.students.length + 1}`;
+      const newCode = `STU-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      spaceData.students.unshift({
+        code: newCode,
+        name,
+        devices: 0,
+        paid: true
+      });
+
+      saveSpace();
+      renderStudentsTable();
+
+      const codeBox = document.getElementById('generatedCodeBox');
+      codeBox.style.display = 'block';
+      codeBox.textContent = `تم توليد الكود: ${newCode} للطالب (${name})`;
+      document.getElementById('newStudentName').value = '';
+      showToast(`تم توليد الكود ${newCode}`);
+    });
+
+    function renderStudentsTable() {
+      const tbody = document.getElementById('studentsTableBody');
+      tbody.innerHTML = spaceData.students.map((st, i) => `
+        <tr>
+          <td><strong>${st.code}</strong></td>
+          <td>${st.name}</td>
+          <td>${st.devices} / 2</td>
+          <td>${st.paid ? '✅ ساري' : '⚠️ متأخر (يوم 5)'}</td>
+          <td>
+            <button type="button" class="btn btn-primary" style="padding:5px 10px;font-size:0.78rem;" onclick="resetDevices(${i})">
+              تصفير الأجهزة
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function resetDevices(idx) {
+      if (!spaceData.students[idx]) return;
+      spaceData.students[idx].devices = 0;
+      saveSpace();
+      renderStudentsTable();
+      showToast('تم تصفير أجهزة الطالب');
+    }
+
+    document.getElementById('activeGradeSelect').addEventListener('change', function () {
+      currentGrade = this.value;
+      renderLists();
+    });
+
+    document.getElementById('activeSubjectSelect').addEventListener('change', function () {
+      currentSubject = this.value;
+      renderLists();
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      window.location.href = 'portal-entry.html';
+    });
+
+    renderHeaderAndSelectors();
+    renderLists();
+    renderStudentsTable();
+  </script>
+
+</body>
+</html>
